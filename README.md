@@ -23,30 +23,24 @@ ContextAI turns a PDF into something you can talk to:
 ### 1. Authentication
 Enter your Groq API key and model name. The key is verified before you continue.
 
-![Authentication step](docs/images/auth.png)
+![Authentication step](https://github.com/curious-arin/ContextAI/blob/main/images/authroute.png)
 
 ### 2. PDF Upload
 Upload your PDF. It gets split into chunks and indexed in the vector store.
 
-![PDF upload step](docs/images/upload.png)
+![PDF upload step](https://github.com/curious-arin/ContextAI/blob/main/images/pdf_upload.png)
 
 ### 3. Chat
 Ask questions in plain English and get answers grounded in your document, along with the sources used.
 
-![Chat step](docs/images/chat.png)
+![Chat step](https://github.com/curious-arin/ContextAI/blob/main/images/chatbot.png)
 
 ## 🚀 How to Run Locally
-
-### Prerequisites
-
-- [Python 3.10+](https://www.python.org/downloads/)
-- [Node.js 18+](https://nodejs.org/) and npm
-- A [Groq API key](https://console.groq.com/keys)
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/ContextAI.git
+git clone https://github.com/curious-arin/ContextAI.git
 cd ContextAI
 ```
 
@@ -59,19 +53,6 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
-
-<details>
-<summary>macOS / Linux</summary>
-
-```bash
-cd server
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-</details>
 
 The API will be running at `http://localhost:8000`.
 
@@ -94,7 +75,6 @@ The app will be available at `http://localhost:5173`.
 3. Upload a PDF.
 4. Start asking questions.
 
-> **Note:** `npm install` may show audit warnings. These come from dev dependencies and don't stop the app from running.
 
 ## 📁 Folder Structure
 
@@ -130,7 +110,7 @@ ContextAI/
 
 - **Frontend:** React, Vite, Tailwind CSS, react-markdown
 - **Backend:** Python, FastAPI, Uvicorn
-- **AI / RAG:** LangChain, Groq API, HuggingFace Embeddings (sentence-transformers), ChromaDB
+- **RAG:** LangChain, Groq API, HuggingFace Embeddings (sentence-transformers), ChromaDB
 - **PDF parsing:** PyPDF
 
 ## 🎯 Use Cases
@@ -142,20 +122,17 @@ ContextAI/
 - Study materials
 - Books and other PDFs
 
-## ☁️ Deployment Strategy
+## ☁️ Deployment Strategy & Limitation
 
-- **Frontend (`client/`):** Deploy on Render. Build command: `npm run build`, output folder: `dist`.
-- **Backend (`server/`):** Deploy on Render or Railway. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+- **Frontend (`client/`):** Deployed on Render
+- **Backend (`server/`):** Deployed on Render
 - Set the backend URL in the frontend, and add the frontend URL to the CORS settings in the backend.
+- **Limitation:** The backend loads a HuggingFace embedding model (PyTorch + sentence-transformers), which needs more than the 512 MB of RAM on free hosting plans. On Render's free tier the service runs out of memory and restarts.
 
-### ⚠️ Limitation
+![Render memory limit exceeded](https://github.com/curious-arin/ContextAI/blob/main/images/alert.png)
 
-The backend loads a HuggingFace embedding model (PyTorch + sentence-transformers), which needs more than the 512 MB of RAM on free hosting plans. On Render's free tier the service runs out of memory and restarts.
-
-![Render memory limit exceeded](docs/images/memory-limit.png)
 
 **Ways to fix it:**
 
 - Upgrade to a plan with at least 2 GB of RAM.
-- Switch to a lighter embedding setup, such as `fastembed` or a hosted embeddings API.
 - Or run the backend locally and deploy only the frontend.
