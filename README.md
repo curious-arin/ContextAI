@@ -31,7 +31,7 @@ Upload your PDF. It gets split into chunks and indexed in the vector store.
 ![PDF upload step](https://github.com/curious-arin/ContextAI/blob/main/images/pdf_upload.png)
 
 ### 3. Chat
-Ask questions in plain English and get answers grounded in your document, along with the sources used.
+Ask questions in plain English and get answers directly in your chat, along with the sources used.
 
 ![Chat step](https://github.com/curious-arin/ContextAI/blob/main/images/chatbot.png)
 
