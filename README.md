@@ -14,7 +14,7 @@ Papers, contracts, and manuals are full of useful info, but finding one answer m
 ContextAI turns a PDF into something you can talk to:
 
 1. Enter your Groq API key and model name. The key gets verified.
-2. Upload a PDF. It's split into chunks and stored in a Chroma vector store.
+2. Upload a PDF. It gets split into chunks and stored in a Chroma vector store.
 3. Ask a question. The most relevant chunks go to the Groq model.
 4. Get an answer based on your document, with the sources it used.
 
