@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL.trim().replace(/\/+$/, "");
+const BASE = "http://127.0.0.1:8000";
 const KEY = "contextai_session";
 
 export const getSessionId = () => sessionStorage.getItem(KEY);
