@@ -23,24 +23,24 @@ ContextAI turns a PDF into something you can talk to:
 ### 1. Authentication
 Enter your Groq API key and model name. The key is verified before you continue.
 
-![Authentication step](https://github.com/curious-arin/ContextAI/blob/main/images/authroute.png)
+![Authentication step](https://github.com/explorer-arin/ContextAI/blob/main/images/authroute.png)
 
 ### 2. PDF Upload
 Upload your PDF. It gets split into chunks and indexed in the vector store.
 
-![PDF upload step](https://github.com/curious-arin/ContextAI/blob/main/images/pdf_upload.png)
+![PDF upload step](https://github.com/explorer-arin/ContextAI/blob/main/images/pdf_upload.png)
 
 ### 3. Chat
 Ask questions in plain English and get answers directly in your chat, along with the sources used.
 
-![Chat step](https://github.com/curious-arin/ContextAI/blob/main/images/chatbot.png)
+![Chat step](https://github.com/explorer-arin/ContextAI/blob/main/images/chatbot.png)
 
 ## 🚀 How to Run Locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/curious-arin/ContextAI.git
+git clone https://github.com/explorer-arin/ContextAI.git
 cd ContextAI
 ```
 
@@ -129,7 +129,7 @@ ContextAI/
 - Set the backend URL in the frontend, and add the frontend URL to the CORS settings in the backend.
 - **Limitation:** The backend loads a HuggingFace embedding model (PyTorch + sentence-transformers), which needs more than the 512 MB of RAM on free hosting plans. On Render's free tier the service runs out of memory and restarts.
 
-![Render memory limit exceeded](https://github.com/curious-arin/ContextAI/blob/main/images/alert.png)
+![Render memory limit exceeded](https://github.com/explorer-arin/ContextAI/blob/main/images/alert.png)
 
 
 **Ways to fix it:**
